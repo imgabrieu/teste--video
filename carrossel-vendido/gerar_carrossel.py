@@ -79,12 +79,10 @@ slides.append(page(f'''
 </div><div class=swipe>→</div>'''))
 # logo (último)
 slides.append(page(f'''
-<div class=pos style="top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#0A0A0A">
-  <img src="file://{PUB}/logo/zana-black.png" style="width:640px">
-  <div class=rule style="margin:70px 0 40px;background:#0A0A0A"></div>
-  <p style="font-size:44px;font-weight:600;color:#0A0A0A;max-width:820px">Procurando um imóvel assim? Quer vender ou renovar o seu?</p>
-  <p style="font-size:34px;color:#3A3A3A;margin-top:22px">Fale com a Zana Homes.</p>
+<div class=pos style="top:0;bottom:0;display:flex;align-items:center;justify-content:center">
+  <img src="file://{PUB}/logo/zana-black.png" style="width:700px">
 </div>''', bg="#FFFFFF"))
+
 for i, h in enumerate(slides, 1):
     p = os.path.join("/tmp/claude-0/s/234162692923/scratchpad/car", f"s{i}.html")
     open(p, "w").write(h)
