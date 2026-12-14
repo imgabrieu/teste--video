@@ -3,7 +3,7 @@ IMG = "/tmp/claude-0/-home-user-teste--video/0d718929-1874-5c84-8a73-e298c8ceb96
 PUB = "/home/user/teste--video/my-video/public"
 OUT = "/home/user/teste--video/carrossel-imovel-do-mes"
 HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else "."
-N = 7
+N = 12
 CSS = f"""
 @font-face{{font-family:Poppins;font-weight:500;src:url(file://{PUB}/fonts/poppins-latin-500-normal.woff2)}}
 @font-face{{font-family:Poppins;font-weight:600;src:url(file://{PUB}/fonts/poppins-latin-600-normal.woff2)}}
@@ -28,6 +28,8 @@ def page(body, bg="#0A0A0A"):
 
 def photo(n, grad):
     return f'<div class=photo style="background-image:url(file://{IMG}/{n}.jpg)"></div><div class=shade style="background:{grad}"></div>'
+
+BOTTOM = "linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.62) 34%,rgba(0,0,0,0) 66%),linear-gradient(to bottom,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%)"
 
 BOTTOM = "linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.62) 34%,rgba(0,0,0,0) 66%),linear-gradient(to bottom,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%)"
 
@@ -58,20 +60,16 @@ slides.append(page(photo(4, "linear-gradient(to bottom,rgba(0,0,0,.78) 0%,rgba(0
 <p style="font-size:40px;color:#D6D6D6;max-width:860px">Tijolo aparente, paisagismo e iluminação que recebem bem.</p></div>
 <div class=swipe style="bottom:76px">DESLIZE →</div>'''))
 slides.append(room(2, 8, "Sala", "Sala", "Pé-direito alto e parede de tijolo aparente."))
-slides.append(room(3, 11, "Cozinha", "Cozinha gourmet", "Bancada, coifa e integração com a área externa."))
-slides.append(room(4, 14, "Área externa", "Área externa", "Piscina em pastilhas, deck e varanda coberta."))
-slides.append(room(5, 15, "Suíte", "Suíte", "Banheira com janela para o jardim."))
-# 6 números
-def stat(label, value):
-    return f'''<div style="padding:44px 0;border-top:2px solid #3A3A3A"><div class=tag style="margin-bottom:14px">{label}</div><div style="font-weight:700;font-size:150px;line-height:1;letter-spacing:-.04em">{value}</div></div>'''
-slides.append(page(f'''
-<div class=count>06 / {N:02d}</div>
-<img class=logo src="file://{PUB}/logo/zana-white.png">
-<div class=pos style="top:210px;bottom:130px;display:flex;flex-direction:column;justify-content:center">
-  <div class=tag style="margin-bottom:46px;color:#8C8C8C">Os números</div>
-  {stat("Metragem", METRAGEM)}{stat("Vagas", VAGAS)}{stat("Valor", VALOR)}
-</div><div class=swipe>→</div>'''))
-# 7 logo
+slides.append(room(3, 10, "Sala", "Luz natural", "Janelas altas que deixam o dia entrar."))
+slides.append(room(4, 11, "Cozinha", "Cozinha gourmet", "Bancada, coifa e integração com a área externa."))
+slides.append(room(5, 12, "Jantar", "Jantar", "Mesa para receber, com painel ripado de madeira."))
+slides.append(room(6, 13, "Varanda", "Varanda coberta", "Teto de madeira e palha, integrada à cozinha."))
+slides.append(room(7, 14, "Piscina", "Piscina", "Revestida em pastilhas, no coração do pátio."))
+slides.append(room(8, 18, "Pátio", "Pátio ao entardecer", "Deck, espreguiçadeiras e iluminação que valoriza."))
+slides.append(room(9, 15, "Suíte", "Suíte", "Banheira com janela para o jardim."))
+slides.append(room(10, 19, "Closet", "Closet", "Nichos, gavetas e sapateira planejados."))
+slides.append(room(11, 16, "Quarto", "Quarto", "Piso amadeirado e iluminação embutida."))
+# logo (último)
 slides.append(page(f'''
 <div class=pos style="top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#0A0A0A">
   <img src="file://{PUB}/logo/zana-black.png" style="width:640px">
