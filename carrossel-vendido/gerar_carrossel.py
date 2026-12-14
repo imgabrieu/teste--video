@@ -1,9 +1,9 @@
 import os, subprocess, html
 IMG = "/tmp/claude-0/-home-user-teste--video/0d718929-1874-5c84-8a73-e298c8ceb965/images"
 PUB = "/home/user/teste--video/my-video/public"
-OUT = "/home/user/teste--video/carrossel-imovel-do-mes"
+OUT = "/home/user/teste--video/carrossel-vendido"
 HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else "."
-N = 12
+N = 13
 CSS = f"""
 @font-face{{font-family:Poppins;font-weight:500;src:url(file://{PUB}/fonts/poppins-latin-500-normal.woff2)}}
 @font-face{{font-family:Poppins;font-weight:600;src:url(file://{PUB}/fonts/poppins-latin-600-normal.woff2)}}
@@ -45,19 +45,18 @@ def room(i, n, label, title, sub):
 <div class=count>{i:02d} / {N:02d}</div>
 <img class=logo src="file://{PUB}/logo/zana-white.png">
 <div class=pos style="bottom:150px">
-  <div class=tag style="margin-bottom:22px"><span style="color:#fff">{label}</span> &nbsp;—&nbsp; Imóvel do mês</div>
+  <div class=tag style="margin-bottom:22px"><span style="color:#fff">{label}</span> &nbsp;—&nbsp; Vendido</div>
   <h1 style="font-size:112px;margin:0 0 24px">{title}</h1>
   <p style="font-size:40px;color:#D6D6D6;max-width:860px">{sub}</p>
 </div>
 <div class=swipe>→</div>''')
 
 slides = []
-# 1 fachada / capa
-slides.append(page(photo(4, "linear-gradient(to bottom,rgba(0,0,0,.78) 0%,rgba(0,0,0,.3) 34%,rgba(0,0,0,0) 52%),linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.4) 26%,rgba(0,0,0,0) 46%)") + f'''
+# 1 capa
+slides.append(page(photo(4, "linear-gradient(to bottom,rgba(0,0,0,.78) 0%,rgba(0,0,0,.3) 34%,rgba(0,0,0,0) 52%),linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.45) 28%,rgba(0,0,0,0) 48%)") + f'''
 <img class=logo src="file://{PUB}/logo/zana-white.png">
-<div class=pos style="top:190px"><div class=tag style="margin-bottom:26px">Zana Homes apresenta</div><h1 style="font-size:150px">Imóvel<br>do mês</h1></div>
-<div class=pos style="bottom:150px"><div class=tag style="margin-bottom:18px"><span style="color:#fff">Fachada</span></div>
-<p style="font-size:40px;color:#D6D6D6;max-width:860px">Tijolo aparente, paisagismo e iluminação que recebem bem.</p></div>
+<div class=pos style="top:190px"><div style="display:inline-block;background:#fff;color:#0A0A0A;font-weight:700;font-size:30px;letter-spacing:.22em;padding:12px 30px;border-radius:999px;margin-bottom:34px">VENDIDO</div><h1 style="font-size:104px">Mais uma casa<br>que encontrou<br>o seu dono.</h1></div>
+<div class=pos style="bottom:150px"><p style="font-size:40px;color:#D6D6D6;max-width:860px">Veja por dentro uma das casas que passaram pela Zana Homes.</p></div>
 <div class=swipe style="bottom:76px">DESLIZE →</div>'''))
 slides.append(room(2, 8, "Sala", "Sala", "Pé-direito alto e parede de tijolo aparente."))
 slides.append(room(3, 10, "Sala", "Luz natural", "Janelas altas que deixam o dia entrar."))
@@ -69,16 +68,24 @@ slides.append(room(8, 18, "Pátio", "Pátio ao entardecer", "Deck, espreguiçade
 slides.append(room(9, 15, "Suíte", "Suíte", "Banheira com janela para o jardim."))
 slides.append(room(10, 19, "Closet", "Closet", "Nichos, gavetas e sapateira planejados."))
 slides.append(room(11, 16, "Quarto", "Quarto", "Piso amadeirado e iluminação embutida."))
+# 12 texto
+slides.append(page(f'''
+<div class=count>12 / {N:02d}</div>
+<div class=pos style="top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">
+  <div class=rule style="margin-bottom:44px"></div>
+  <h1 style="font-size:122px">Esta casa já encontrou o seu dono.</h1>
+  <h1 style="font-size:122px;color:#8C8C8C;margin-top:20px">A próxima pode ser a sua.</h1>
+</div><div class=swipe>→</div>'''))
 # logo (último)
 slides.append(page(f'''
 <div class=pos style="top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#0A0A0A">
   <img src="file://{PUB}/logo/zana-black.png" style="width:640px">
   <div class=rule style="margin:70px 0 40px;background:#0A0A0A"></div>
-  <p style="font-size:44px;font-weight:600;color:#0A0A0A;max-width:820px">Imóveis pensados para viver e investir melhor.</p>
-  <p style="font-size:32px;color:#3A3A3A;margin-top:20px">Quer conhecer? Fale com a Zana Homes.</p>
+  <p style="font-size:44px;font-weight:600;color:#0A0A0A;max-width:820px">Procurando um imóvel assim? Ou quer vender o seu?</p>
+  <p style="font-size:34px;color:#3A3A3A;margin-top:22px">Fale com a Zana Homes.</p>
 </div>''', bg="#FFFFFF"))
 for i, h in enumerate(slides, 1):
     p = os.path.join("/tmp/claude-0/s/234162692923/scratchpad/car", f"s{i}.html")
     open(p, "w").write(h)
     subprocess.run(["/opt/pw-browsers/chromium-1243/chrome-linux64/chrome","--headless=new","--no-sandbox","--disable-gpu","--hide-scrollbars","--allow-file-access-from-files",
-        "--force-device-scale-factor=1","--window-size=1080,1350","--virtual-time-budget=4000",f"--screenshot={OUT}/imovel_do_mes_{i:02d}.png",f"file://{p}"],check=True,capture_output=True)
+        "--force-device-scale-factor=1","--window-size=1080,1350","--virtual-time-budget=4000",f"--screenshot={OUT}/vendido_{i:02d}.png",f"file://{p}"],check=True,capture_output=True)
