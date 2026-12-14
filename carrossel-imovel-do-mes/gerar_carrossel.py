@@ -1,0 +1,86 @@
+import os, subprocess, html
+IMG = "/tmp/claude-0/-home-user-teste--video/0d718929-1874-5c84-8a73-e298c8ceb965/images"
+PUB = "/home/user/teste--video/my-video/public"
+OUT = "/home/user/teste--video/carrossel-imovel-do-mes"
+HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else "."
+N = 7
+CSS = f"""
+@font-face{{font-family:Poppins;font-weight:500;src:url(file://{PUB}/fonts/poppins-latin-500-normal.woff2)}}
+@font-face{{font-family:Poppins;font-weight:600;src:url(file://{PUB}/fonts/poppins-latin-600-normal.woff2)}}
+@font-face{{font-family:Poppins;font-weight:700;src:url(file://{PUB}/fonts/poppins-latin-700-normal.woff2)}}
+*{{margin:0;padding:0;box-sizing:border-box}}
+html,body{{width:1080px;height:1350px;overflow:hidden;font-family:Poppins,sans-serif;color:#fff;background:#0A0A0A}}
+.s{{position:relative;width:1080px;height:1350px;overflow:hidden}}
+.photo{{position:absolute;inset:0;background-size:cover;background-position:center}}
+.shade{{position:absolute;inset:0}}
+.tag{{font-weight:600;font-size:24px;letter-spacing:.2em;text-transform:uppercase;color:#D6D6D6}}
+.pos{{position:absolute;left:84px;right:84px}}
+.logo{{position:absolute;right:72px;top:66px;width:170px}}
+.count{{position:absolute;left:84px;top:72px;font-weight:600;font-size:24px;letter-spacing:.14em;color:#D6D6D6}}
+.swipe{{position:absolute;right:84px;bottom:76px;font-weight:600;font-size:26px;letter-spacing:.1em;color:#fff}}
+.num{{font-weight:700;font-size:150px;line-height:1;color:rgba(255,255,255,.22);letter-spacing:-.04em}}
+h1{{font-weight:700;letter-spacing:-.03em;line-height:1.04}}
+p{{font-weight:500;line-height:1.35}}
+.rule{{width:84px;height:6px;background:#fff;border-radius:3px}}
+"""
+def page(body, bg="#0A0A0A"):
+    return f"<!doctype html><meta charset=utf-8><style>{CSS} html,body{{background:{bg}}}</style><div class=s>{body}</div>"
+
+def photo(n, grad):
+    return f'<div class=photo style="background-image:url(file://{IMG}/{n}.jpg)"></div><div class=shade style="background:{grad}"></div>'
+
+BOTTOM = "linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.62) 34%,rgba(0,0,0,0) 66%),linear-gradient(to bottom,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%)"
+
+# ====== DADOS DO IMÓVEL (edite e rode de novo) ======
+METRAGEM = "000 m²"
+VAGAS = "0 vagas"
+VALOR = "R$ 0,0 mi"
+# =====================================================
+
+BOTTOM = "linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.62) 32%,rgba(0,0,0,0) 64%),linear-gradient(to bottom,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%)"
+def room(i, n, label, title, sub):
+    return page(photo(n, BOTTOM) + f'''
+<div class=count>{i:02d} / {N:02d}</div>
+<img class=logo src="file://{PUB}/logo/zana-white.png">
+<div class=pos style="bottom:150px">
+  <div class=tag style="margin-bottom:22px"><span style="color:#fff">{label}</span> &nbsp;—&nbsp; Imóvel do mês</div>
+  <h1 style="font-size:112px;margin:0 0 24px">{title}</h1>
+  <p style="font-size:40px;color:#D6D6D6;max-width:860px">{sub}</p>
+</div>
+<div class=swipe>→</div>''')
+
+slides = []
+# 1 fachada / capa
+slides.append(page(photo(4, "linear-gradient(to bottom,rgba(0,0,0,.78) 0%,rgba(0,0,0,.3) 34%,rgba(0,0,0,0) 52%),linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.4) 26%,rgba(0,0,0,0) 46%)") + f'''
+<img class=logo src="file://{PUB}/logo/zana-white.png">
+<div class=pos style="top:190px"><div class=tag style="margin-bottom:26px">Zana Homes apresenta</div><h1 style="font-size:150px">Imóvel<br>do mês</h1></div>
+<div class=pos style="bottom:150px"><div class=tag style="margin-bottom:18px"><span style="color:#fff">Fachada</span></div>
+<p style="font-size:40px;color:#D6D6D6;max-width:860px">Tijolo aparente, paisagismo e iluminação que recebem bem.</p></div>
+<div class=swipe style="bottom:76px">DESLIZE →</div>'''))
+slides.append(room(2, 8, "Sala", "Sala", "Pé-direito alto e parede de tijolo aparente."))
+slides.append(room(3, 11, "Cozinha", "Cozinha gourmet", "Bancada, coifa e integração com a área externa."))
+slides.append(room(4, 14, "Área externa", "Área externa", "Piscina em pastilhas, deck e varanda coberta."))
+slides.append(room(5, 15, "Suíte", "Suíte", "Banheira com janela para o jardim."))
+# 6 números
+def stat(label, value):
+    return f'''<div style="padding:44px 0;border-top:2px solid #3A3A3A"><div class=tag style="margin-bottom:14px">{label}</div><div style="font-weight:700;font-size:150px;line-height:1;letter-spacing:-.04em">{value}</div></div>'''
+slides.append(page(f'''
+<div class=count>06 / {N:02d}</div>
+<img class=logo src="file://{PUB}/logo/zana-white.png">
+<div class=pos style="top:210px;bottom:130px;display:flex;flex-direction:column;justify-content:center">
+  <div class=tag style="margin-bottom:46px;color:#8C8C8C">Os números</div>
+  {stat("Metragem", METRAGEM)}{stat("Vagas", VAGAS)}{stat("Valor", VALOR)}
+</div><div class=swipe>→</div>'''))
+# 7 logo
+slides.append(page(f'''
+<div class=pos style="top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#0A0A0A">
+  <img src="file://{PUB}/logo/zana-black.png" style="width:640px">
+  <div class=rule style="margin:70px 0 40px;background:#0A0A0A"></div>
+  <p style="font-size:44px;font-weight:600;color:#0A0A0A;max-width:820px">Imóveis pensados para viver e investir melhor.</p>
+  <p style="font-size:32px;color:#3A3A3A;margin-top:20px">Quer conhecer? Fale com a Zana Homes.</p>
+</div>''', bg="#FFFFFF"))
+for i, h in enumerate(slides, 1):
+    p = os.path.join("/tmp/claude-0/s/234162692923/scratchpad/car", f"s{i}.html")
+    open(p, "w").write(h)
+    subprocess.run(["/opt/pw-browsers/chromium-1243/chrome-linux64/chrome","--headless=new","--no-sandbox","--disable-gpu","--hide-scrollbars","--allow-file-access-from-files",
+        "--force-device-scale-factor=1","--window-size=1080,1350","--virtual-time-budget=4000",f"--screenshot={OUT}/imovel_do_mes_{i:02d}.png",f"file://{p}"],check=True,capture_output=True)
