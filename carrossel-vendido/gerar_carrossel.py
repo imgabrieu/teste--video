@@ -72,16 +72,17 @@ slides.append(room(11, 16, "Quarto", "Quarto", "Piso amadeirado e iluminação e
 slides.append(page(f'''
 <div class=count>12 / {N:02d}</div>
 <div class=pos style="top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">
+  <div class=tag style="margin-bottom:34px">Retrofit</div>
   <div class=rule style="margin-bottom:44px"></div>
-  <h1 style="font-size:122px">Esta casa já encontrou o seu dono.</h1>
-  <h1 style="font-size:122px;color:#8C8C8C;margin-top:20px">A próxima pode ser a sua.</h1>
+  <h1 style="font-size:112px">E se o seu imóvel ganhasse uma nova vida?</h1>
+  <p style="font-size:40px;color:#D6D6D6;margin-top:44px;max-width:860px">Retrofit é modernizar, valorizar e dar novo propósito ao que já existe.</p>
 </div><div class=swipe>→</div>'''))
 # logo (último)
 slides.append(page(f'''
 <div class=pos style="top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#0A0A0A">
   <img src="file://{PUB}/logo/zana-black.png" style="width:640px">
   <div class=rule style="margin:70px 0 40px;background:#0A0A0A"></div>
-  <p style="font-size:44px;font-weight:600;color:#0A0A0A;max-width:820px">Procurando um imóvel assim? Ou quer vender o seu?</p>
+  <p style="font-size:44px;font-weight:600;color:#0A0A0A;max-width:820px">Procurando um imóvel assim? Quer vender ou renovar o seu?</p>
   <p style="font-size:34px;color:#3A3A3A;margin-top:22px">Fale com a Zana Homes.</p>
 </div>''', bg="#FFFFFF"))
 for i, h in enumerate(slides, 1):
